@@ -14,7 +14,7 @@ un=x=>{if(jo()=='o-'||jo()=='o+')return['u',nx()[1],un()];x=prim();while(jo()=='
 ex=(mp,l=un(),o)=>{while(pk()[0]=='o'&&PR[pk()[1]]>=mp){o=nx()[1];l=['o',o,l,ex(PR[o]+1)]}return l}
 x=ex(1);if(pk()[1]!='')th(NM);return x},
 tp=raw=>raw[0]=="'"?raw.slice(1):raw=='TRUE'?!0:raw=='FALSE'?!1:/^-?\d+(\.\d+)?$/.test(raw)?+raw:raw,
-bk=(text,Cs=new Map,t,r,raw,c,seen,st,k,d,line,CC={},v)=>{for(line of text.split(/\r?\n/)){t=line.indexOf('\t');if(t<0)continue;r=cr(line.slice(0,t).trim());raw=line.slice(t+1);if(!r||r.e)continue;c={k:r.k,f:raw[0]=='='};if(c.f){try{c.ast=ps(raw.slice(1))}catch{c.ast=['e',NM.e]}}else c.val=tp(raw);Cs.set(r.k,c)}
+bk=(text,Cs=new Map,t,r,raw,c,seen,st,k,d,line,CC={},v)=>{for(line of text.replace(/^\uFEFF/,'').split(/\r?\n/)){t=line.indexOf('\t');if(t<0)continue;r=cr(line.slice(0,t).trim());raw=line.slice(t+1);if(!r||r.e)continue;c={k:r.k,f:raw[0]=='='};if(c.f){try{c.ast=ps(raw.slice(1))}catch{c.ast=['e',NM.e]}}else c.val=tp(raw);Cs.set(r.k,c)}
 let dp=(a,o,r1,r2,A,B,C,D,r,k)=>{if(!iA(a))return;if(a[0]=='r')o.push(a[1].k);else if(a[0]=='g'){r1=a[1];r2=a[2];A=mn(r1.c,r2.c);B=mx(r1.c,r2.c);C=mn(r1.r,r2.r);D=mx(r1.r,r2.r);for(k of Cs.keys()){r=cr(k);if(r.c>=A&&r.c<=B&&r.r>=C&&r.r<=D)o.push(k)}}else a.forEach(x=>dp(x,o))},
 gt=(k,c=Cs.get(k))=>{if(!c)return null;if(!c.f)return c.val;if(CC[k])return CI;if('val'in c)return c.val;try{c.val=ev(c.ast)}catch(e){c.val=iE(e)?e:VL}return c.val},
 rg=(a,r1=a[1],r2=a[2],rs=[],rw,r,R,c,C)=>{for(r=mn(r1.r,r2.r),R=mx(r1.r,r2.r);r<=R;r++){rw=[];for(c=mn(r1.c,r2.c),C=mx(r1.c,r2.c);c<=C;c++)rw.push(gt(String.fromCharCode(64+c)+r));rs.push(rw)}return rs},
@@ -36,4 +36,4 @@ for(c of Cs.values())if(c.f){seen={};st=[];dp(c.ast,st);while(st.length){k=st.po
 return[...Cs.values()].filter(c=>c.f).map(c=>(v=gt(c.k),c.k+'\t'+(iE(v)?v.e:iA(v)?VL.e:v==null?'0':typeof v=='string'?JSON.stringify(v):typeof v=='boolean'?ts(v):v+'')+'\n')).join('')};
 let{MAKEFUN_INPUT_DIR:I='/input',MAKEFUN_OUTPUT_DIR:O='/output'}=process.env,ids
 try{ids=RD(I)}catch{I='.';O='.';ids=RD(I)}
-for(let id of ids){try{let t=''+R(I+'/'+id+'/workbook.txt');MD(O+'/'+id,{recursive:!0});W(O+'/'+id+'/values.txt',bk(t))}catch{}}
+for(let id of ids.sort()){if(id[0]=='.')continue;try{let t=''+R(I+'/'+id+'/workbook.txt');MD(O+'/'+id,{recursive:!0});W(O+'/'+id+'/values.txt',bk(t))}catch{}}
